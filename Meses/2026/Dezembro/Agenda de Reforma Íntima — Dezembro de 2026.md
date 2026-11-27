@@ -163,7 +163,7 @@ Prece rogando auxílio ao anjo da guarda para desenvolver o sentimento de amor a
 ## 📖 11 de Dezembro
 
 **Reflexão e vivência em torno do Evangelho:**  
-“Jesus, porém, as chamou para junto de si e disse: Deixai vir a mim as crianças, não o impeçais, porquanto o reino de Deus é dos que forem como as crianças.” (Lucas, 18:16)
+“Jesus, porém, as chamou para junto de si e disse: Deixai vir a mim as crianças, não as impeçais, porquanto o reino de Deus é dos que forem como as crianças.” (Lucas, 18:16)
 
 **Meta do mês:** DESENVOLVER A PIEDADE E A COMPAIXÃO  
 “A piedade é virtude angélica, que, ao se render à Majestade Divina, para adorá-la em transportes de inefáveis expansões amorosas, converte almas, mesmo as mais pecadoras, em anjos, pois que as aproxima da fonte de todo o Amor, de todo o Bem, de Deus.” (Angel Aguarod, *Grandes e pequenos problemas*, 3. ed., p. 162).
@@ -291,7 +291,7 @@ Prece pelos parentes e pessoas que nos são queridas.
 ## 📖 19 de Dezembro
 
 **Reflexão e vivência em torno do Evangelho:**  
-“Imediatamente, o que era cego viu e foi seguindo a Jesus, glorificando a Deus. E todo povo, tendo visto aquilo, louvava a Deus.” (Lucas, 18:43)
+“Imediatamente, o que era cego viu e foi seguindo a Jesus, glorificando a Deus. E todo o povo, tendo visto aquilo, louvava a Deus.” (Lucas, 18:43)
 
 **Meta do mês:** DESENVOLVER A PIEDADE E A COMPAIXÃO  
 “Oh! pudésseis compreender tudo o que encerra de grande e de suave a generosidade das belas almas, esse sentimento que faz com que se olhe outrem com o mesmo olhar com o qual se olha a si mesmo [...].” (Allan Kardec, *O Evangelho segundo o Espiritismo*, 113. ed., cap. XIII, item 11).
