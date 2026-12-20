@@ -37,7 +37,7 @@ for (const arquivo of arquivos) {
   });
 
   test(`${arquivo}: títulos do dia estão em caixa normal (não tudo maiúsculo)`, () => {
-    for (const r of dados.dias) {
+    for (const r of dados.dias.filter((d) => d.tituloMetaDia)) {
       assert.notEqual(r.tituloMetaDia, r.tituloMetaDia.toUpperCase(), `dia ${r.dia} em caixa alta`);
     }
   });

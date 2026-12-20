@@ -75,6 +75,64 @@ test('compararMes aponta título do mês diferente e dias que só existem no sit
   assert.equal(compararMes(DADOS, MES_VAZIO).tituloMesDiferente, false);
 });
 
+test('compararMes não vê diferença quando o arquivo não informa o título da meta do dia', () => {
+  const { tituloMetaDia, ...semTitulo } = dia(1);
+  const dados = { ...DADOS, dias: [semTitulo] };
+  assert.deepEqual(compararMes(dados, mesNoSite([dia(1)])).iguais, [1]);
+  assert.deepEqual(compararMes(dados, mesNoSite([dia(1, { tituloMetaDia: null })])).iguais, [1]);
+});
+
+test('compararMes trata título nulo no arquivo como pedido para apagar o do site', () => {
+  const dados = { ...DADOS, dias: [dia(1, { tituloMetaDia: null })] };
+  assert.deepEqual(compararMes(dados, mesNoSite([dia(1)])).diferentes, [{ dia: 1, campos: ['tituloMetaDia'] }]);
+  assert.deepEqual(compararMes(dados, mesNoSite([dia(1, { tituloMetaDia: null })])).iguais, [1]);
+});
+
+test('compararMes aponta o título preenchido depois, quando o site ainda está sem ele', () => {
+  const dados = { ...DADOS, dias: [dia(1)] };
+  assert.deepEqual(compararMes(dados, mesNoSite([dia(1, { tituloMetaDia: null })])).diferentes, [{ dia: 1, campos: ['tituloMetaDia'] }]);
+});
+
+test('apagar o título do site exige --sobrescrever', async () => {
+  const cliente = clienteSimulado({ leituras: [mesNoSite([dia(1)])] });
+  const { ok, saida } = await rodar({ cliente, executar: true }, { ...DADOS, dias: [dia(1, { tituloMetaDia: null })] });
+  assert.equal(ok, false);
+  assert.equal(cliente.gravados.length, 0);
+  assert.match(saida, /BLOQUEADO/);
+});
+
+test('simulação lista os dias do arquivo sem título da meta do dia', async () => {
+  const { tituloMetaDia, ...semTitulo } = dia(2);
+  const dados = { ...DADOS, dias: [dia(1), semTitulo, dia(3, { tituloMetaDia: null })] };
+  const { ok, saida } = await rodar({ cliente: clienteSimulado({ leituras: [MES_VAZIO] }) }, dados);
+  assert.equal(ok, true);
+  assert.match(saida, /Sem título da meta do dia no arquivo: 2 \(2, 3\)/);
+});
+
+test('compararMes não vê diferença quando a marca anoDosTextos é a mesma ou não existe dos dois lados', () => {
+  const reserva = { ...DADOS, dias: [dia(1, { anoDosTextos: 2026 })] };
+  assert.deepEqual(compararMes(reserva, mesNoSite([dia(1, { anoDosTextos: 2026 })])).iguais, [1]);
+  const comum = { ...DADOS, dias: [dia(1)] };
+  assert.deepEqual(compararMes(comum, mesNoSite([dia(1, { anoDosTextos: null })])).iguais, [1]);
+  assert.deepEqual(compararMes(comum, mesNoSite([dia(1)])).iguais, [1]);
+});
+
+test('compararMes aponta a marca anoDosTextos que o envio poria ou tiraria', () => {
+  const esperado = [{ dia: 1, campos: ['anoDosTextos'] }];
+  const reserva = { ...DADOS, dias: [dia(1, { anoDosTextos: 2026 })] };
+  assert.deepEqual(compararMes(reserva, mesNoSite([dia(1, { anoDosTextos: null })])).diferentes, esperado);
+  // Ausente no arquivo apaga a marca do site, ao contrário do título.
+  const comum = { ...DADOS, dias: [dia(1)] };
+  assert.deepEqual(compararMes(comum, mesNoSite([dia(1, { anoDosTextos: 2026 })])).diferentes, esperado);
+});
+
+test('simulação lista os dias com textos de outro ano', async () => {
+  const dados = { ...DADOS, ano: 2027, dias: [dia(1, { anoDosTextos: 2026 }), dia(2), dia(3, { anoDosTextos: 2026 })] };
+  const { ok, saida } = await rodar({ cliente: clienteSimulado({ leituras: [MES_VAZIO] }) }, dados);
+  assert.equal(ok, true);
+  assert.match(saida, /Com textos de outro ano \(o site mostra o aviso\): 2 \(1, 3\)/);
+});
+
 test('simulação mostra agente, validade e contagem, sem gravar', async () => {
   const cliente = clienteSimulado({ leituras: [MES_VAZIO] });
   const { ok, saida } = await rodar({ cliente });

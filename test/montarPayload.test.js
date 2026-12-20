@@ -25,6 +25,37 @@ test('validarRegistro acusa campos vazios e dia inválido', () => {
   assert.ok(erros.some((e) => e.includes('"prece" vazio')));
 });
 
+test('validarRegistro aceita dia sem título da meta do dia (ausente ou nulo)', () => {
+  const { tituloMetaDia, ...semTitulo } = registroValido;
+  assert.deepEqual(validarRegistro(semTitulo), []);
+  assert.deepEqual(validarRegistro({ ...registroValido, tituloMetaDia: null }), []);
+});
+
+test('validarRegistro recusa título da meta do dia em branco', () => {
+  for (const titulo of ['', '   ']) {
+    assert.deepEqual(validarRegistro({ ...registroValido, tituloMetaDia: titulo }), ['campo "tituloMetaDia" vazio']);
+  }
+});
+
+test('validarRegistro mantém obrigatórios os outros textos do dia', () => {
+  for (const campo of ['reflexao', 'metaMesTexto', 'metaDia', 'prece']) {
+    const { [campo]: _, ...semCampo } = registroValido;
+    assert.deepEqual(validarRegistro(semCampo), [`campo "${campo}" vazio`]);
+    assert.deepEqual(validarRegistro({ ...registroValido, [campo]: null }), [`campo "${campo}" vazio`]);
+  }
+});
+
+test('validarRegistro aceita a marca anoDosTextos ausente, nula ou com ano inteiro', () => {
+  assert.deepEqual(validarRegistro({ ...registroValido, anoDosTextos: null }), []);
+  assert.deepEqual(validarRegistro({ ...registroValido, anoDosTextos: 2026 }), []);
+});
+
+test('validarRegistro recusa anoDosTextos que não seja ano inteiro a partir de 2024', () => {
+  for (const ano of ['2026', '', 2026.5, 2023, true]) {
+    assert.deepEqual(validarRegistro({ ...registroValido, anoDosTextos: ano }), ['campo "anoDosTextos" deve ser inteiro a partir de 2024']);
+  }
+});
+
 test('validarRegistro recusa chave desconhecida', () => {
   for (const chave of ['status', 'id', 'wp_id', 'data']) {
     assert.ok(validarRegistro({ ...registroValido, [chave]: 'x' }).some((e) => e.includes(`"${chave}" não aceito`)));
@@ -68,6 +99,13 @@ test('validarDocumento coleta dia repetido, data inexistente e erros por dia', (
   assert.ok(erros.some((e) => e === 'dia 1: dia repetido'));
   assert.ok(erros.some((e) => e.includes('dia 31: a data 31/6/2026 não existe')));
   assert.ok(erros.some((e) => e.includes('dia 5: campo "prece" vazio')));
+});
+
+test('validarDocumento só aceita anoDosTextos anterior ao ano do mês', () => {
+  const comMarca = (ano, anoDosTextos) => validarDocumento({ ...MES_JUNHO, ano, dias: [{ ...registroValido, anoDosTextos }] });
+  assert.deepEqual(comMarca(2027, 2026), []);
+  assert.deepEqual(comMarca(2027, 2027), ['dia 1: campo "anoDosTextos" deve ser anterior a 2027']);
+  assert.deepEqual(comMarca(2026, 2027), ['dia 1: campo "anoDosTextos" deve ser anterior a 2026']);
 });
 
 test('validarDocumento exige de 1 a 31 dias', () => {

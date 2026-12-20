@@ -7,7 +7,8 @@ export const CAMPOS_TEXTO_DIA = ['reflexao', 'metaMesTexto', 'tituloMetaDia', 'm
 
 const LIMITES = { metaMesTitulo: 255, tituloMetaDia: 255, reflexao: 2000, metaMesTexto: 2000, metaDia: 1000, prece: 1000 };
 const CHAVES_MES = ['ano', 'mes', 'mesNome', 'metaMesTitulo', 'dias'];
-const CHAVES_DIA = ['dia', ...CAMPOS_TEXTO_DIA];
+const CHAVES_DIA = ['dia', ...CAMPOS_TEXTO_DIA, 'anoDosTextos'];
+const ANO_MINIMO = 2024;
 const CONTROLE = /[\p{Cc}\u2028\u2029]/u;
 
 function ehObjeto(v) {
@@ -33,7 +34,16 @@ export function validarRegistro(r) {
   if (!ehObjeto(r)) return ['registro do dia não é um objeto'];
   const erros = errosDeChaves(r, CHAVES_DIA);
   if (!Number.isInteger(r.dia) || r.dia < 1 || r.dia > 31) erros.push(`dia inválido: ${r.dia}`);
-  for (const campo of CAMPOS_TEXTO_DIA) erros.push(...errosDeTexto(campo, r[campo]));
+  for (const campo of CAMPOS_TEXTO_DIA) {
+    // Título opcional: ausente mantém o que está no site; null apaga de propósito.
+    if (campo === 'tituloMetaDia' && (r[campo] === undefined || r[campo] === null)) continue;
+    erros.push(...errosDeTexto(campo, r[campo]));
+  }
+  // Marca do aviso de textos de outro ano; ausente ou nula = textos do próprio ano.
+  const marca = r.anoDosTextos ?? null;
+  if (marca !== null && (!Number.isInteger(marca) || marca < ANO_MINIMO)) {
+    erros.push(`campo "anoDosTextos" deve ser inteiro a partir de ${ANO_MINIMO}`);
+  }
   return erros;
 }
 
@@ -41,8 +51,8 @@ export function validarRegistro(r) {
 export function validarMes(mesInfo) {
   if (!ehObjeto(mesInfo)) return ['o mês não é um objeto'];
   const erros = errosDeChaves(mesInfo, CHAVES_MES);
-  if (!Number.isInteger(mesInfo.ano) || mesInfo.ano < 2024 || mesInfo.ano > 2100) {
-    erros.push('campo "ano" deve ser inteiro entre 2024 e 2100');
+  if (!Number.isInteger(mesInfo.ano) || mesInfo.ano < ANO_MINIMO || mesInfo.ano > 2100) {
+    erros.push(`campo "ano" deve ser inteiro entre ${ANO_MINIMO} e 2100`);
   }
   const mesValido = Number.isInteger(mesInfo.mes) && mesInfo.mes >= 1 && mesInfo.mes <= 12;
   if (!mesValido) erros.push('campo "mes" deve ser inteiro entre 1 e 12');
@@ -69,6 +79,9 @@ export function validarDocumento(dados) {
   dados.dias.forEach((r, posicao) => {
     const rotulo = Number.isInteger(r?.dia) ? `dia ${r.dia}` : `item ${posicao}`;
     erros.push(...validarRegistro(r).map((msg) => `${rotulo}: ${msg}`));
+    if (Number.isInteger(r?.anoDosTextos) && r.anoDosTextos >= dados.ano) {
+      erros.push(`${rotulo}: campo "anoDosTextos" deve ser anterior a ${dados.ano}`);
+    }
     if (!Number.isInteger(r?.dia)) return;
     if (vistos.has(r.dia)) erros.push(`${rotulo}: dia repetido`);
     vistos.add(r.dia);

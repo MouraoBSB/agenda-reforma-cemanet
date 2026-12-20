@@ -25,7 +25,10 @@ export function compararMes(dados, remoto) {
       resultado.novos.push(local.dia);
       continue;
     }
-    const campos = CAMPOS_TEXTO_DIA.filter((c) => local[c].trim() !== atual[c]);
+    // Campo ausente no arquivo é "não informado": o site mantém o que tem.
+    const campos = CAMPOS_TEXTO_DIA.filter((c) => local[c] !== undefined && (local[c]?.trim() ?? null) !== (atual[c] ?? null));
+    // Na marca, ausente no arquivo apaga a do site.
+    if ((local.anoDosTextos ?? null) !== (atual.anoDosTextos ?? null)) campos.push('anoDosTextos');
     if (atual.status !== 'publicado') campos.push('status');
     if (atual.formatoRico) campos.push('formatoRico');
     if (campos.length) resultado.diferentes.push({ dia: local.dia, campos });
@@ -80,6 +83,10 @@ export async function publicarMes({ cliente, arquivoDados, executar = false, sob
     log(`Já iguais no site: ${iguais.length} (${lista(iguais)})`);
     log(`Existentes com diferença: ${diferentes.length}`);
     diferentes.forEach((d) => log(`  - dia ${d.dia}: ${d.campos.join(', ')}`));
+    const semTitulo = dados.dias.filter((d) => !d.tituloMetaDia).map((d) => d.dia);
+    if (semTitulo.length) log(`Sem título da meta do dia no arquivo: ${semTitulo.length} (${lista(semTitulo)})`);
+    const deOutroAno = dados.dias.filter((d) => d.anoDosTextos).map((d) => d.dia);
+    if (deOutroAno.length) log(`Com textos de outro ano (o site mostra o aviso): ${deOutroAno.length} (${lista(deOutroAno)})`);
     if (tituloMesDiferente) log('O título da meta do mês no site é diferente do arquivo e seria trocado.');
     if (soNoSite.length) log(`Dias que existem no site e não estão no arquivo (não são tocados): ${lista(soNoSite)}`);
 
