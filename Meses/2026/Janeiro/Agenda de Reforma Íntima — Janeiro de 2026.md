@@ -102,7 +102,7 @@ Prece rogando auxílio ao anjo da guarda para o combate ao egoísmo.
 “Então disse Maria ao anjo: ‘Como sucederá isso, se não conheço varão?’ O anjo respondeu: ‘O Espírito Santo descerá sobre ti e a virtude do Altíssimo te cobrirá com a sua sombra, e por isso o santo que nascerá de ti será chamado Filho de Deus.’” (Lucas, 1:34-35).
 
 **Meta do mês:** DESENVOLVER A CARIDADE MORAL  
-“Importa, porém, não esquecer que a indulgência para com os defeitos de outrem é umas das virtudes contidas na caridade.” (Allan Kardec, *O livro dos espíritos*, 83. ed., perg. 903).
+“Importa, porém, não esquecer que a indulgência para com os defeitos de outrem é uma das virtudes contidas na caridade.” (Allan Kardec, *O livro dos espíritos*, 83. ed., perg. 903).
 
 **Meta do dia:** DESENVOLVER A INDULGÊNCIA PARA AS IMPERFEIÇÕES DOS OUTROS  
 Procurar não ver os defeitos do próximo, e, se os ver, não falar deles nem divulgá-los.
@@ -393,7 +393,7 @@ Prece pelos desafetos e por aqueles que tenho dificuldade de relacionamento.
 “O Espiritismo tem por divisa: Fora da caridade não há salvação, o que significa dizer: Fora da caridade não há verdadeiros espíritas.” (Allan Kardec, Viagem espírita em 1862, p. 54).
 
 **Meta do dia:** SUPORTAREM UMAS AS OUTRAS AS CRIATURAS  
-“Não ver o sorriso de desdém com que vos recebem pessoas que, se supõem acima de nós.” (Allan Kardec, *O Evangelho segundo o Espiritismo*, 113. ed., cap. XIII, item 9).
+“Não ver o sorriso de desdém com que vos recebem pessoas que se supõem acima de nós.” (Allan Kardec, *O Evangelho segundo o Espiritismo*, 113. ed., cap. XIII, item 9).
 
 **Sugestão para a sua prece diária:**  
 Prece pelos parentes e pelas pessoas que nos são queridas.
